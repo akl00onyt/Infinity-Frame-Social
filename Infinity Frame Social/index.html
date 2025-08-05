@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Infinity Frame Social</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: auto; padding: 20px; }
+    textarea, input { width: 100%; margin: 5px 0; padding: 10px; }
+    button { padding: 10px 20px; }
+    .post { border: 1px solid #ccc; padding: 10px; margin-top: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Welcome To Infinity Frame Social!</h1>
+
+  <input type="text" id="username" placeholder="Your name">
+  <textarea id="message" rows="4" placeholder="What's on your mind?"></textarea>
+  <button onclick="createPost()">Post</button>
+
+  <h2>Feed</h2>
+  <div id="feed"></div>
+
+  <script>
+    function createPost() {
+      const name = document.getElementById('username').value;
+      const msg = document.getElementById('message').value;
+
+      if (!name || !msg) {
+        alert("Please enter your name and message.");
+        return;
+      }
+
+      const feed = document.getElementById('feed');
+      const post = document.createElement('div');
+      post.className = 'post';
+      post.innerHTML = `<strong>${name}</strong><br>${msg}`;
+      feed.prepend(post);
+
+      // Clear fields
+      document.getElementById('message').value = '';
+    }
+  </script>
+</body>
+</html>
